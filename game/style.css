@@ -1,0 +1,94 @@
+/* style.css — Moonharbour table: deep teal felt, brass lanterns, big readable cards. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04141d;font-family:Georgia,'Times New Roman',serif;color:#f4e9d0;overflow:hidden}
+#stage{position:relative;width:1280px;height:480px;margin:0 auto;transform-origin:top center;
+  background:radial-gradient(ellipse 900px 420px at 50% 42%,#14586b 0%,#0b3a4a 55%,#06222e 100%);
+  border:3px solid #b98a2f;border-radius:18px;box-shadow:inset 0 0 90px #000a,0 10px 40px #000c;overflow:hidden}
+#stage::before{content:"";position:absolute;inset:10px;border:1px solid #d9b45c55;border-radius:12px;pointer-events:none}
+/* HUD */
+#hud{display:flex;align-items:center;justify-content:space-between;padding:8px 22px 4px}
+.brand{display:flex;gap:10px;align-items:center}
+.lantern{font-size:38px;filter:drop-shadow(0 0 12px #ffb347)}
+.brand h1{font-size:30px;letter-spacing:4px;color:#ffd977;text-shadow:0 2px 0 #7a5200,0 0 22px #ffb34766}
+.brand p{font-size:13px;font-style:italic;color:#bfe3ee}
+.scoreboard{display:flex;gap:18px;align-items:center;background:#04141d99;border:1px solid #d9b45c88;border-radius:12px;padding:5px 18px}
+.score{text-align:center;min-width:118px}
+.score span{font-size:11px;letter-spacing:2px;color:#bfe3ee}
+.score strong{display:block;font-size:30px;line-height:1}
+.score.you strong{color:#7dffb0}.score.foe strong{color:#ff9d7a}
+.bar{height:7px;background:#ffffff22;border-radius:4px;margin-top:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;transition:width .7s}
+#bar-you{background:linear-gradient(90deg,#2fbf71,#7dffb0)}#bar-foe{background:linear-gradient(90deg,#ff5a3c,#ffb347)}
+.target{text-align:center;font-size:13px;color:#ffd977}.target span{color:#bfe3ee;font-size:12px}
+#trump-badge{min-width:170px;text-align:center;font-size:17px;font-weight:bold;border:2px solid;border-radius:12px;padding:8px 10px;background:#04141d99}
+/* Table rows */
+#table{padding:2px 22px}
+#foe-row,#you-row{display:flex;align-items:center;gap:14px}
+.who{width:196px;flex:none}.who b{font-size:16px;color:#ffd977;display:block}
+.who span{display:block;font-size:14px;margin:2px 0}.who em{font-size:12.5px;color:#bfe3ee;font-style:italic}
+.hand{display:flex;gap:9px;flex:1;justify-content:center;min-height:104px;align-items:center}
+.trick-pips{width:120px;flex:none;font-size:15px;line-height:1.35}
+.trick-pips b{color:#ffd977}
+/* Cards */
+.card{position:relative;flex:none;border-radius:11px;border:2px solid #00000055;cursor:default;
+  box-shadow:0 5px 12px #0009,inset 0 0 0 3px #ffffff88;transition:transform .18s,box-shadow .18s;
+  animation:deal .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes deal{from{transform:translateY(-46px) rotate(-7deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.card .corner{position:absolute;font-weight:bold;line-height:.95;text-align:center}
+.card .corner.tl{top:5px;left:7px}.card .corner.br{bottom:5px;right:7px;transform:rotate(180deg)}
+.card .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 3px #0005}
+.card .nick{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:10.5px;font-style:italic}
+.card .trump-tag{position:absolute;top:-9px;right:-6px;background:#ffd977;color:#5c3d00;font-size:10px;font-weight:bold;
+  padding:1px 6px;border-radius:8px;border:1px solid #7a5200;letter-spacing:1px}
+.you-hand .card{width:96px;height:104px}
+.you-hand .corner{font-size:24px}.you-hand .big{font-size:46px}
+.foe-hand .card{width:74px;height:88px;opacity:.96}
+.foe-hand .corner{font-size:19px}.foe-hand .big{font-size:34px}.foe-hand .nick{display:none}
+.card.legal{cursor:pointer;box-shadow:0 0 0 3px #ffd977,0 0 20px #ffd977aa,0 8px 14px #000a}
+.card.legal:hover,.card.selected{transform:translateY(-14px) scale(1.06)}
+.card.dim{filter:grayscale(.55) brightness(.72)}
+.card.spark{outline:2px dashed #fff}
+/* Centre trick */
+#centre{position:relative;height:118px;display:flex;align-items:center;justify-content:center;gap:26px}
+#trick-area{display:flex;gap:20px;align-items:center;min-height:108px}
+.trick-slot{text-align:center}
+.trick-slot .card{width:82px;height:96px;animation:play .35s cubic-bezier(.2,1.5,.4,1) both}
+.trick-slot .corner{font-size:21px}.trick-slot .big{font-size:38px}
+.trick-slot label{display:block;font-size:12px;letter-spacing:1px;color:#bfe3ee;margin-top:2px}
+@keyframes play{from{transform:translateY(34px) rotate(6deg) scale(.75);opacity:0}to{transform:none;opacity:1}}
+.trick-slot.winning .card{box-shadow:0 0 0 3px #7dffb0,0 0 26px #7dffb0cc}
+#message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;
+  font-size:21px;font-weight:bold;color:#fff;text-shadow:0 2px 8px #000;max-width:560px;z-index:3}
+#message small{display:block;font-size:14px;font-weight:normal;color:#ffe9b0}
+/* Bid panel */
+#bid-panel{display:flex;gap:8px;align-items:center;z-index:4}
+#bid-panel .bid-q{font-size:18px;font-weight:bold;color:#ffd977;margin-right:4px;text-shadow:0 2px 6px #000}
+.bid-btn{width:52px;height:58px;font-size:25px;font-family:inherit;font-weight:bold;border-radius:11px;cursor:pointer;
+  background:linear-gradient(#fff6dc,#f2d894);color:#5c3d00;border:2px solid #b98a2f;box-shadow:0 5px 10px #0009;transition:transform .15s}
+.bid-btn:hover,.bid-btn.selected{transform:translateY(-8px) scale(1.1);background:linear-gradient(#ffffff,#ffd977)}
+/* Footer */
+#controls{display:flex;justify-content:space-between;align-items:center;padding:4px 22px;font-size:13px;color:#bfe3ee}
+#log{color:#ffe9b0;font-style:italic}
+#restart{font-family:inherit;font-size:14px;font-weight:bold;background:#0b3a4a;color:#ffd977;
+  border:1.5px solid #d9b45c;border-radius:9px;padding:5px 14px;cursor:pointer}
+#restart:hover{background:#14586b}
+/* Overlays: title / win / loss */
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:10;
+  background:radial-gradient(ellipse at 50% 40%,#06222ecc,#02090fee)}
+#overlay.show{display:flex}
+.panel{text-align:center;max-width:880px;padding:18px 34px;animation:rise .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rise{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+.panel .big-lantern{font-size:58px;filter:drop-shadow(0 0 26px #ffb347)}
+.panel h2{font-size:56px;letter-spacing:6px;color:#ffd977;text-shadow:0 3px 0 #7a5200,0 0 34px #ffb34788}
+.panel h3{font-size:21px;color:#bfe3ee;font-style:italic;margin:2px 0 10px}
+.rules{display:flex;gap:12px;justify-content:center;margin:10px 0}
+.rule{background:#ffffff14;border:1px solid #d9b45c77;border-radius:12px;padding:9px 13px;width:262px;font-size:14.5px;line-height:1.4}
+.rule b{color:#ffd977;display:block;font-size:16px;margin-bottom:3px}
+.suits-line{font-size:19px;margin:6px 0}
+.play-btn{font-family:inherit;font-size:23px;font-weight:bold;letter-spacing:1px;cursor:pointer;margin-top:8px;
+  background:linear-gradient(#ffe9a8,#f2b01e);color:#5c3d00;border:2px solid #fff0c0;border-radius:14px;
+  padding:12px 42px;box-shadow:0 0 28px #ffb34788,0 6px 14px #000a;transition:transform .15s}
+.play-btn:hover{transform:scale(1.06)}
+.final-score{font-size:30px;margin:8px 0}.final-score b{color:#7dffb0}.final-score i{color:#ff9d7a;font-style:normal}
+.confetti{position:absolute;top:-10px;font-size:22px;animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(520px) rotate(340deg);opacity:.2}}

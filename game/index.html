@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Bid — Trick-Taking at Moonharbour</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Lantern Bid card game">
+  <header id="hud">
+    <div class="brand"><span class="lantern">🏮</span><div><h1>LANTERN BID</h1><p>exact-trick bidding at Moonharbour</p></div></div>
+    <div class="scoreboard">
+      <div class="score you"><span>YOU</span><strong id="score-you">0</strong><div class="bar"><i id="bar-you"></i></div></div>
+      <div class="target">first to 60<br><span id="round-label">Round 1 / 6</span></div>
+      <div class="score foe"><span>HARBOURMASTER</span><strong id="score-foe">0</strong><div class="bar"><i id="bar-foe"></i></div></div>
+    </div>
+    <div id="trump-badge" title="Trump suit this round"></div>
+  </header>
+
+  <section id="table">
+    <div id="foe-row">
+      <div class="who"><b>⚓ Harbourmaster</b><span id="foe-bid"></span><em id="foe-intent"></em></div>
+      <div id="foe-hand" class="hand foe-hand"></div>
+      <div id="foe-tricks" class="trick-pips"></div>
+    </div>
+
+    <div id="centre">
+      <div id="trick-area"></div>
+      <div id="message" role="status"></div>
+      <div id="bid-panel"></div>
+    </div>
+
+    <div id="you-row">
+      <div class="who"><b>🧭 You, the Bidder</b><span id="you-bid"></span><em id="you-hint"></em></div>
+      <div id="you-hand" class="hand you-hand"></div>
+      <div id="you-tricks" class="trick-pips"></div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <span>🖱 click a glowing card &nbsp;·&nbsp; ⌨ 1–6 play · ←/→ + Enter select · B bid · R restart</span>
+    <span id="log"></span>
+    <button id="restart" type="button">↻ New match</button>
+  </footer>
+
+  <section id="overlay"></section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
